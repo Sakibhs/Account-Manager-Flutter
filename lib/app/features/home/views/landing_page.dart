@@ -1,4 +1,4 @@
-import 'package:accountmanager/app/data/static_color_constant.dart';
+import 'package:accountmanager/app/common/theme/app_theme.dart';
 import 'package:accountmanager/app/features/all_accounts/views/all_accounts_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,7 +11,8 @@ class LandingPage extends StatefulWidget {
   _LandingPageState createState() => _LandingPageState();
 }
 
-class _LandingPageState extends State<LandingPage> with SingleTickerProviderStateMixin {
+class _LandingPageState extends State<LandingPage>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   final List<Tab> myTabs = <Tab>[
@@ -37,30 +38,56 @@ class _LandingPageState extends State<LandingPage> with SingleTickerProviderStat
     return Scaffold(
       drawer: MainDrawer(),
       appBar: AppBar(
-        title: Text("Accountera", style: TextStyle(color: Colors.white),),
-        backgroundColor: StaticColorConstant.primaryColor,
+        title: const Text("Accountera"),
+        backgroundColor: AppTheme.primaryColor,
         bottom: TabBar(
           controller: _tabController,
           tabs: myTabs,
-          indicatorColor: Colors.white,
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.grey[400],
         ),
       ),
       body: TabBarView(
         controller: _tabController,
         children: [
-         AccountsView(),
-          Center(child: Text("Page 2")),
-          Center(child: Text("Page 3")),
+          AccountsView(),
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.show_chart,
+                    size: 64, color: AppTheme.primaryColor.withOpacity(0.3)),
+                const SizedBox(height: 16),
+                const Text('Coming Soon',
+                    style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.textSecondary)),
+              ],
+            ),
+          ),
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.settings,
+                    size: 64, color: AppTheme.primaryColor.withOpacity(0.3)),
+                const SizedBox(height: 16),
+                const Text('Coming Soon',
+                    style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.textSecondary)),
+              ],
+            ),
+          ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-         Get.to(() => AddAccountPage());
+          Get.to(() => AddAccountPage());
         },
-        backgroundColor: Colors.deepOrangeAccent,
-        child: Icon(Icons.person_add, color: Colors.white),
+        backgroundColor: AppTheme.secondaryColor,
+        icon: const Icon(Icons.person_add),
+        label: const Text('Add Account'),
       ),
     );
   }
