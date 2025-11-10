@@ -1,6 +1,7 @@
 import 'package:accountmanager/app/services/models/transaction.dart';
 
 import '../../../services/local_database/database_query.dart';
+import '../../../services/models/combine.dart';
 
 class AccountDetailsRepository{
 
@@ -15,6 +16,9 @@ class AccountDetailsRepository{
 
   Future<void> addTransaction(Transaction transaction, String accountName) async {
     await _databaseQuery.insertTransaction(transaction, accountName);
+  }
+  Future<Combine> fetchAccountDetails(String accountName) async {
+    return (await _databaseQuery.getCombineByName(accountName))!;
   }
 
 }

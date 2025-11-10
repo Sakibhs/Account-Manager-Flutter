@@ -138,11 +138,11 @@ class DatabaseQuery{
 
     return rowCount;
   }
-  Future<Map<String, dynamic>?> getCombineByName(String name) async {
+  Future<Combine?> getCombineByName(String name) async {
     final combineList = await getAllDataAsCombineList(); // your existing combined query
 
     for (final combine in combineList) {
-      final accountName = combine['account']['name']; // adjust key names as per your structure
+      final accountName = combine.account?.name; // adjust key names as per your structure
       if (accountName != null &&
           accountName == name &&
           !accountName.contains("ForgetPasswordInitialismSakib")) {
@@ -153,9 +153,9 @@ class DatabaseQuery{
     return null; // same as LiveData posting null if not found
   }
 
-  Future<List<Map<String, dynamic>>> getAllDataAsCombineList() async {
+  Future<List<Combine>> getAllDataAsCombineList() async {
     final db = await DatabaseHelper.instance.database;
-    final List<Map<String, dynamic>> combineList = [];
+    final List<Combine> combineList = [];
 
     try {
       // 1️⃣ Get all accounts
@@ -178,13 +178,13 @@ class DatabaseQuery{
         );
 
         // 4️⃣ Combine everything in a structured Map
-        final combine = {
+        final combine = Combine.fromJson({
           'account': account,
           'totalCashIn': totalCredit,
           'totalCashOut': totalDebit,
           'balance': balance,
           'transactions': transactions,
-        };
+        });
 
         combineList.add(combine);
       }
