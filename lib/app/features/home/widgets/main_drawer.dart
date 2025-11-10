@@ -74,7 +74,7 @@ class MainDrawer extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    
+
                     // Premium stats card
                     Container(
                       padding: const EdgeInsets.all(16),
@@ -98,16 +98,19 @@ class MainDrawer extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          _buildStatRow("Credit(+)", "35,400", AppTheme.creditColor),
+                          _buildStatRow(
+                              "Credit(+)", "35,400", AppTheme.creditColor),
                           const SizedBox(height: 8),
-                          _buildStatRow("Debit(-)", "63,961", AppTheme.debitColor),
+                          _buildStatRow(
+                              "Debit(-)", "63,961", AppTheme.debitColor),
                           const SizedBox(height: 8),
                           Container(
                             height: 1,
                             color: Colors.white.withOpacity(0.3),
                           ),
                           const SizedBox(height: 8),
-                          _buildStatRow("Balance", "-28,561", Colors.white, isBold: true),
+                          _buildStatRow("Balance", "-28,561", Colors.white,
+                              isBold: true),
                         ],
                       ),
                     ),
@@ -147,12 +150,12 @@ class MainDrawer extends StatelessWidget {
                   color: Colors.orange.shade600,
                   onTap: null,
                 ),
-                
+
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Divider(height: 1),
                 ),
-                
+
                 _buildSectionHeader("Settings"),
                 _drawerItem(
                   icon: Icons.language_outlined,
@@ -166,16 +169,17 @@ class MainDrawer extends StatelessWidget {
                   color: Colors.blue.shade600,
                   onTap: null,
                 ),
-                
+
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Divider(height: 1),
                 ),
-                
+
                 _buildSectionHeader("Premium"),
                 // Premium Get Pro Item
                 Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
@@ -258,9 +262,9 @@ class MainDrawer extends StatelessWidget {
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(height: 8),
-                
+
                 _buildSectionHeader("More"),
                 _drawerItem(
                   icon: Icons.apps_outlined,
@@ -330,7 +334,8 @@ class MainDrawer extends StatelessWidget {
     );
   }
 
-  Widget _buildStatRow(String label, String value, Color color, {bool isBold = false}) {
+  Widget _buildStatRow(String label, String value, Color color,
+      {bool isBold = false}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
