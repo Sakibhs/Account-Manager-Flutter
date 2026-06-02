@@ -55,8 +55,9 @@ class DatabaseQuery{
         values,
         conflictAlgorithm: ConflictAlgorithm.replace, // optional
       );
+      log("Result of insertTransaction: $result");
     } catch (e) {
-      print('Insert failed: $e');
+      log('Insert failed: $e');
       result = -1;
     }
   }
@@ -191,8 +192,11 @@ class DatabaseQuery{
     } catch (e) {
       print('❌ Error fetching combined data: $e');
     }
+    finally{
+      return combineList;
+    }
 
-    return combineList;
+
   }
 
   Future<double> getTransactionCreditByName(String name) async {
